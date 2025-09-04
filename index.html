@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVERAGEAI LLC | Business Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A tabbed single-page application (SPA) structure was chosen to logically segment the business plan's components (Summary, Services, Market, Strategy, Roadmap, Proof). This is superior to a long-scroll page for this type of document because it allows users (investors, clients) to quickly navigate to the specific information they need without being overwhelmed. The user flow is non-linear, mirroring how a real stakeholder would review a plan—jumping between sections. Key interactions include tab switching to dynamically display content, hover effects on service cards for engagement, and interactive charts on the roadmap to visualize growth projections. This structure provides clarity, professionalism, and ease of consumption. -->
+    <!-- Visualization & Content Choices: 
+        - Executive Summary: Goal: Inform/Persuade. Method: Compelling text blocks with strong typography. Interaction: CTA button. Justification: Immediately grabs attention and states the core value proposition.
+        - Services: Goal: Organize/Inform. Method: A grid of cards with icons (Unicode). Interaction: Hover animations (lift and glow). Justification: Visually separates and clarifies each service offering in a modern, digestible format.
+        - Market Analysis: Goal: Inform/Compare. Method: Text and a simple doughnut chart (Chart.js) illustrating the target market's tech gap. Interaction: Chart tooltip. Justification: The chart provides a quick, data-backed visual anchor for the problem being solved.
+        - Go-to-Market Strategy: Goal: Organize. Method: A 3-column layout representing different outreach channels. Interaction: Subtle hover effects on columns. Justification: Clearly outlines the multi-pronged approach to customer acquisition in an easy-to-scan format.
+        - Roadmap & Milestones: Goal: Change/Projections. Method: A timeline combined with an interactive bar chart (Chart.js) showing projected client and revenue growth. Interaction: Users can hover over the bars to see specific monthly targets. Justification: Visualizes future goals and makes them tangible and measurable.
+        - Social Proof: Goal: Build Trust. Method: Testimonial cards. Interaction: None, focus is on content. Justification: Simple, clean presentation of client success stories to build credibility. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #2D3748;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #C05621;
+            color: #C05621;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(192, 86, 33, 0.4);
+        }
+        .milestone {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 2rem;
+            border-left: 2px solid #E2E8F0;
+        }
+        .milestone:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .milestone-dot {
+            position: absolute;
+            left: -0.7rem;
+            top: 0;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: #C05621;
+            border-radius: 9999px;
+            border: 4px solid #FDFBF7;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+         #audio-player {
+            width: 100%;
+            margin-top: 1.5rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s linear;
+        }
+        #audio-player.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #C05621;
+            animation: spin 1s ease infinite;
+            display: none;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">LEVERAGE<span class="text-orange-700">AI</span> LLC</h1>
+            <p class="mt-4 text-lg text-gray-600">A Business Plan for Empowering Local Service Businesses with Technology</p>
+        </header>
+
+        <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+            <div class="border-b border-gray-200 mb-8">
+                <nav class="-mb-px flex flex-wrap justify-center space-x-4 md:space-x-8" aria-label="Tabs">
+                    <button class="tab-button active whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="summary">Executive Summary</button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="services">Services</button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="market">Market Analysis</button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="strategy">Go-To-Market</button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="roadmap">Roadmap & Milestones</button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 text-sm md:text-base font-medium" data-tab="proof">Social Proof</button>
+                </nav>
+            </div>
+
+            <div id="tab-content">
+                <div id="summary" class="tab-content active animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">The Core Promise: More Revenue, Less Stress</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        This plan outlines the strategy for LeverageAI LLC, a technology partner dedicated to local service businesses. We understand that for busy owners, any new investment must satisfy three critical requirements: it must generate a positive ROI quickly, it must not add complexity or stress, and it must enhance—or at least not hinder—the quality of service delivered to customers. LeverageAI is built on this foundation. We don't sell complicated tools; we deliver tangible results.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 text-center mb-8">
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h3 class="font-bold text-lg text-orange-800">Positive ROI</h3>
+                            <p class="text-sm text-orange-700 mt-2">Guaranteed net revenue increase within 12 months.</p>
+                        </div>
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h3 class="font-bold text-lg text-orange-800">Zero Headaches</h3>
+                            <p class="text-sm text-orange-700 mt-2">Seamless integration without increasing your workload.</p>
+                        </div>
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h3 class="font-bold text-lg text-orange-800">Improved Service</h3>
+                            <p class="text-sm text-orange-700 mt-2">Enhance customer interactions and operational efficiency.</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">From Tech Debt to Tech Leverage</h3>
+                     <p class="text-gray-600 mb-6 leading-relaxed" id="summary-text">
+                        With years of hands-on experience in project management, in-home services, and corporate sales, I've seen firsthand how tech deficiencies hinder growth, frustrate clients, and force business owners to work harder for less money. I've lived that reality. LeverageAI was created to reverse this dynamic. We identify the highest-impact leverage points and implement proven, AI-integrated solutions to turn technology from a liability into your greatest asset. We won't ask you to do anything we haven't already done ourselves.
+                    </p>
+                    <div class="text-center mt-8">
+                        <button class="cta-button bg-orange-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-orange-700" id="audio-button">
+                           Play Audio Overview ✨
+                        </button>
+                         <audio id="audio-player" controls></audio>
+                    </div>
+                </div>
+
+                <div id="services" class="tab-content">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Our Service Offerings</h2>
+                    <p class="text-center text-gray-500 mb-8">A suite of solutions designed to convert tech deficiencies into competitive advantages.</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">🌐</span>
+                            <h3 class="font-bold text-lg mt-3">Web Design & Development</h3>
+                            <p class="text-sm text-gray-600 mt-2">Modern, mobile-first websites that drive organic traffic and convert visitors into customers.</p>
+                        </div>
+                        <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">📈</span>
+                            <h3 class="font-bold text-lg mt-3">SEO Management</h3>
+                            <p class="text-sm text-gray-600 mt-2">Targeted keyword strategies and quality link building to increase your domain authority and local search ranking.</p>
+                        </div>
+                         <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">✍️</span>
+                            <h3 class="font-bold text-lg mt-3">Content & Blogging Service</h3>
+                            <p class="text-sm text-gray-600 mt-2">Regular, high-quality blog posts that establish you as an expert and fuel your SEO engine.</p>
+                            <div class="mt-4">
+                                <button id="generate-blog-btn" class="text-sm bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                                    Generate Blog Post ✨
+                                </button>
+                            </div>
+                        </div>
+                        <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">💬</span>
+                            <h3 class="font-bold text-lg mt-3">Custom AI Chatbots</h3>
+                            <p class="text-sm text-gray-600 mt-2">Capture leads, answer questions, and book appointments 24/7, ensuring you never miss an opportunity.</p>
+                        </div>
+                        <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">🤖</span>
+                            <h3 class="font-bold text-lg mt-3">Agentic AI & Data Pipelines</h3>
+                            <p class="text-sm text-gray-600 mt-2">Build a secure, internal knowledge base and AI infrastructure to control your data and streamline operations.</p>
+                        </div>
+                        <div class="service-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <span class="text-3xl">⚙️</span>
+                            <h3 class="font-bold text-lg mt-3">Custom Automation & Software</h3>
+                            <p class="text-sm text-gray-600 mt-2">Powerful, Python-based solutions to automate repetitive tasks and solve unique business challenges.</p>
+                        </div>
+                    </div>
+                     <div id="blog-output" class="mt-8 p-6 bg-gray-100 rounded-lg hidden">
+                        <h3 class="font-bold text-lg mb-4">Generated Blog Post Draft</h3>
+                        <div class="spinner"></div>
+                        <div id="blog-content" class="text-gray-700 whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+
+                <div id="market" class="tab-content">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-2">Target Market: The Local Service Backbone</h2>
+                     <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our focus is on the heart of local economies: blue-collar and professional service businesses. This includes industries like construction, real estate, plumbing, electrical, roofing, landscaping, and law firms. These businesses are experts in their craft but are often underserved by technology, creating a significant opportunity gap.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/2">
+                            <h3 class="text-xl font-semibold mb-4">We Serve Business Owners Who:</h3>
+                            <ul class="list-disc list-inside space-y-3 text-gray-600">
+                                <li>Lack a modern website that generates organic leads.</li>
+                                <li>Feel they are overpaying for ineffective SEO services.</li>
+                                <li>Are too busy to handle every incoming phone call and lose revenue as a result.</li>
+                                <li>Want to automate repetitive, time-consuming tasks.</li>
+                                <li>Wish to integrate AI safely and effectively but don't know where to start.</li>
+                                <li>Value controlling their own data and building long-term assets.</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="chart-container h-64 md:h-80">
+                                <canvas id="marketChart"></canvas>
+                            </div>
+                            <p class="text-center text-sm text-gray-500 mt-2">Estimated percentage of local service businesses with sub-optimal online presence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="strategy" class="tab-content">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Go-To-Market Strategy</h2>
+                    <p class="text-center text-gray-500 mb-8">A multi-channel approach focused on demonstrating value and building relationships.</p>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-orange-600">
+                            <h3 class="font-bold text-lg text-gray-800">1. In-Person Engagement</h3>
+                            <p class="text-sm text-gray-600 mt-3">Directly visit 20-30 identified businesses in Grants Pass and surrounding areas. Present them with a personalized, high-value action plan that quantifies potential ROI using competitor data. This tangible, customized approach cuts through the noise and demonstrates immediate value.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-orange-600">
+                            <h3 class="font-bold text-lg text-gray-800">2. Digital Outreach</h3>
+                            <p class="text-sm text-gray-600 mt-3">Utilize targeted cold calls and emails to schedule brief, 15-minute discovery calls. The goal is not to sell, but to understand their pain points and determine if a personalized action plan is a good fit. This respects their time and qualifies leads efficiently.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-orange-600">
+                            <h3 class="font-bold text-lg text-gray-800">3. Online Presence</h3>
+                            <p class="text-sm text-gray-600 mt-3">Build domain authority through our own websites, an optimized Google Business Profile, and active social media. The Oregon SMB Directory will serve as a lead-generation asset, providing value to the community while capturing potential clients.</p>
+                        </div>
+                    </div>
+                     <div class="text-center mt-10">
+                        <button id="generate-action-plan-btn" class="cta-button bg-orange-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-orange-700">
+                           Generate AI-Powered Action Plan ✨
+                        </button>
+                    </div>
+                     <div id="action-plan-output" class="mt-8 p-6 bg-gray-100 rounded-lg hidden">
+                        <h3 class="font-bold text-lg mb-4">Generated Action Plan Draft</h3>
+                        <div class="spinner"></div>
+                        <div id="action-plan-content" class="text-gray-700 whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+
+                <div id="roadmap" class="tab-content">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-8">Roadmap & 3-Month Milestones</h2>
+                    <div class="flex flex-col md:flex-row gap-12">
+                        <div class="md:w-1/2">
+                             <h3 class="text-xl font-semibold mb-6">Key Actions & Goals</h3>
+                             <div class="milestone">
+                                 <div class="milestone-dot"></div>
+                                 <h4 class="font-bold">Immediate Actions (First 30 Days)</h4>
+                                 <p class="text-sm text-gray-600 mt-1">Deliver personalized action plans to 3-5 target businesses. Attend Chamber of Commerce meetings. Launch initial version of the Cannabis Price Dashboard to secure first subscribers.</p>
+                             </div>
+                              <div class="milestone">
+                                 <div class="milestone-dot"></div>
+                                 <h4 class="font-bold">3-Month Milestones</h4>
+                                 <p class="text-sm text-gray-600 mt-1">Secure a minimum of 10 recurring clients at ~$500/month. Aim for a mix of SEO, AI, and Dashboard subscribers. Grow oregonsmbdirectory.com traffic to 100 unique local visitors/day. Launch self-serve SaaS product.</p>
+                             </div>
+                              <div class="milestone">
+                                 <div class="milestone-dot"></div>
+                                 <h4 class="font-bold">Long-Term Vision</h4>
+                                 <p class="text-sm text-gray-600 mt-1">Become the premier tech partner for service businesses in Southern Oregon. Fully develop the personal agentic data pipeline into a scalable, high-value solution. Expand SaaS offerings for auditing and code shipping.</p>
+                             </div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-xl font-semibold mb-4 text-center">Projected Growth (3 Months)</h3>
+                            <div class="chart-container">
+                                <canvas id="growthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="proof" class="tab-content">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Social Proof & Portfolio</h2>
+                    <p class="text-center text-gray-500 mb-8">Demonstrable results for local businesses.</p>
+                    <div class="space-y-8 max-w-4xl mx-auto">
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 flex flex-col md:flex-row items-center gap-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-24 h-24 bg-green-100 text-green-700 rounded-full flex items-center justify-center">
+                                    <span class="text-4xl">🌱</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl text-gray-800">Daley Organics Soil Yard</h3>
+                                <p class="text-gray-600 mt-2">
+                                    <span class="font-semibold">Before:</span> Paying $500/month for lackluster SEO with minimal results.
+                                    <br>
+                                    <span class="font-semibold">After:</span> A new, optimized website and strategic blog content now drives thousands of unique monthly visitors, capturing significant organic traffic and generating new business.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 flex flex-col md:flex-row items-center gap-6">
+                             <div class="flex-shrink-0">
+                                <div class="w-24 h-24 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center">
+                                    <span class="text-4xl">🏠</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl text-gray-800">Matt Weaver Real Estate</h3>
+                                <p class="text-gray-600 mt-2">
+                                    Another successful local website project in our portfolio, establishing a professional online presence to attract and serve clients in the competitive real estate market.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            const audioButton = document.getElementById('audio-button');
+            const audioPlayer = document.getElementById('audio-player');
+            const summaryTextElement = document.getElementById('summary-text');
+            const generateBlogBtn = document.getElementById('generate-blog-btn');
+            const blogOutputDiv = document.getElementById('blog-output');
+            const blogContentDiv = document.getElementById('blog-content');
+            const generateActionPlanBtn = document.getElementById('generate-action-plan-btn');
+            const actionPlanOutputDiv = document.getElementById('action-plan-output');
+            const actionPlanContentDiv = document.getElementById('action-plan-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const target = tab.getAttribute('data-tab');
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        }
+                    });
+
+                    if (target === 'market' && !window.marketChartInstance) {
+                        createMarketChart();
+                    }
+                    if (target === 'roadmap' && !window.growthChartInstance) {
+                        createGrowthChart();
+                    }
+                });
+            });
+
+            function createMarketChart() {
+                const ctx = document.getElementById('marketChart').getContext('2d');
+                window.marketChartInstance = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Tech Deficient', 'Optimized Presence'],
+                        datasets: [{
+                            label: 'Market Opportunity',
+                            data: [75, 25],
+                            backgroundColor: [
+                                '#DD6B20',
+                                '#FEEBC8'
+                            ],
+                            borderColor: [
+                                '#C05621',
+                                '#FBD38D'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Local Business Online Presence Gap'
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createGrowthChart() {
+                const ctx = document.getElementById('growthChart').getContext('2d');
+                window.growthChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Month 1', 'Month 2', 'Month 3'],
+                        datasets: [
+                            {
+                                label: 'Recurring Clients',
+                                data: [2, 6, 10],
+                                backgroundColor: '#FEEBC8',
+                                borderColor: '#FBD38D',
+                                borderWidth: 1,
+                                yAxisID: 'y'
+                            },
+                             {
+                                label: 'Monthly Recurring Revenue ($)',
+                                data: [1000, 3000, 5000],
+                                backgroundColor: '#DD6B20',
+                                borderColor: '#C05621',
+                                borderWidth: 1,
+                                yAxisID: 'y1'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'Number of Clients'
+                                },
+                                beginAtZero: true
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'MRR ($)'
+                                },
+                                grid: {
+                                    drawOnChartArea: false 
+                                },
+                                beginAtZero: true
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false
+                            }
+                        }
+                    }
+                });
+            }
+            
+            createMarketChart();
+
+            // Gemini API - TTS Integration
+            audioButton.addEventListener('click', async () => {
+                const summaryText = summaryTextElement.textContent.trim();
+                audioPlayer.style.visibility = 'hidden';
+                audioPlayer.style.opacity = '0';
+                audioButton.innerHTML = 'Loading...';
+                audioButton.disabled = true;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: summaryText }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Rasalgethi" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        audioPlayer.src = audioUrl;
+                        audioPlayer.style.visibility = 'visible';
+                        audioPlayer.style.opacity = '1';
+                        audioPlayer.load();
+                    } else {
+                        console.error("Audio data missing or invalid mime type.");
+                    }
+                } catch (error) {
+                    console.error("Error generating audio:", error);
+                } finally {
+                    audioButton.innerHTML = 'Play Audio Overview ✨';
+                    audioButton.disabled = false;
+                }
+            });
+
+             function base64ToArrayBuffer(base64) {
+                const binaryString = atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                return bytes.buffer;
+            }
+
+            function pcmToWav(pcmData, sampleRate) {
+                const numChannels = 1;
+                const bitDepth = 16;
+                const byteRate = (bitDepth / 8) * numChannels * sampleRate;
+                const blockAlign = (bitDepth / 8) * numChannels;
+
+                const buffer = new ArrayBuffer(44 + pcmData.length * 2);
+                const view = new DataView(buffer);
+                let offset = 0;
+
+                function writeString(str) {
+                    for (let i = 0; i < str.length; i++) {
+                        view.setUint8(offset + i, str.charCodeAt(i));
+                    }
+                    offset += str.length;
+                }
+
+                function writeUint32(val) {
+                    view.setUint32(offset, val, true);
+                    offset += 4;
+                }
+
+                function writeUint16(val) {
+                    view.setUint16(offset, val, true);
+                    offset += 2;
+                }
+
+                writeString('RIFF');
+                writeUint32(36 + pcmData.length * 2);
+                writeString('WAVE');
+                writeString('fmt ');
+                writeUint32(16);
+                writeUint16(1);
+                writeUint16(numChannels);
+                writeUint32(sampleRate);
+                writeUint32(byteRate);
+                writeUint16(blockAlign);
+                writeUint16(bitDepth);
+                writeString('data');
+                writeUint32(pcmData.length * 2);
+
+                for (let i = 0; i < pcmData.length; i++) {
+                    view.setInt16(offset, pcmData[i], true);
+                    offset += 2;
+                }
+
+                return new Blob([buffer], { type: 'audio/wav' });
+            }
+
+            // Gemini API - Blog Content Generation
+            generateBlogBtn.addEventListener('click', async () => {
+                const topic = prompt("What's the topic for the blog post?");
+                if (!topic) return;
+
+                blogOutputDiv.classList.remove('hidden');
+                blogContentDiv.innerHTML = '<div class="spinner"></div>';
+
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: `Write a 500-word blog post about "${topic}" for a local service business audience. The tone should be authoritative and helpful. Focus on actionable advice.`
+                        }]
+                    }],
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: {
+                        parts: [{ text: "You are a professional blog post writer for a B2B audience. Your goal is to write clear, compelling, and informative content that drives engagement." }]
+                    },
+                };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Failed to generate content.";
+                    blogContentDiv.textContent = text;
+                } catch (error) {
+                    blogContentDiv.textContent = "Error generating content. Please try again.";
+                    console.error("Error generating blog content:", error);
+                } finally {
+                     blogContentDiv.querySelector('.spinner')?.remove();
+                }
+            });
+
+             // Gemini API - Action Plan Generation
+            generateActionPlanBtn.addEventListener('click', async () => {
+                const clientDetails = prompt("Tell me about the client's business: what industry are they in, what are their main challenges, and what services are they currently using (or lacking)?");
+                if (!clientDetails) return;
+
+                actionPlanOutputDiv.classList.remove('hidden');
+                actionPlanContentDiv.innerHTML = '<div class="spinner"></div>';
+                
+                const payload = {
+                    contents: [{
+                        parts: [{
+                            text: `Analyze the following business details and create a concise, high-impact action plan for how LEVERAGEAI LLC can help them. The plan should include a clear value proposition, a few key service recommendations, and a call to action. Business Details: "${clientDetails}"`
+                        }]
+                    }],
+                    tools: [{ "google_search": {} }],
+                    systemInstruction: {
+                        parts: [{ text: "You are a top-tier business analyst and sales strategist for a tech company. Your mission is to provide clear, actionable, and persuasive business plans that directly address a client's pain points and highlight a positive ROI." }]
+                    },
+                };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Failed to generate content.";
+                    actionPlanContentDiv.textContent = text;
+                } catch (error) {
+                    actionPlanContentDiv.textContent = "Error generating content. Please try again.";
+                    console.error("Error generating action plan:", error);
+                } finally {
+                     actionPlanContentDiv.querySelector('.spinner')?.remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
